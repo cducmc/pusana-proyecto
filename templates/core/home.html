@@ -1,0 +1,300 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% load l10n %}
+{% block content %}
+
+<section id="inicio" class="hero-section">
+    <div class="hero-ambient hero-ambient-1"></div>
+    <div class="hero-ambient hero-ambient-2"></div>
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content reveal-up">
+                <p class="eyebrow">Moda circular</p>
+                <h1>Viste distinto. Compra con proposito.</h1>
+                <p class="hero-subtitle">{{ descripcion_corta }}</p>
+                <div class="hero-actions">
+                    <a href="#galeria" class="btn btn-primary-hero">Ver coleccion</a>
+                    <a href="{{ redes_sociales.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-hero">Asesoria por WhatsApp</a>
+                </div>
+            </div>
+
+            <aside class="hero-logo-stage reveal-up" aria-label="Logo principal de Pusana">
+                <div class="hero-logo-frame">
+                    <img src="{% static 'core/img/galeria/logo.png.png' %}"
+                         alt="Logo de Pusana"
+                         class="hero-stage-logo">
+
+                    <div class="hero-sponsor-strip" aria-label="Patrocinadores">
+                        <img src="{% static 'core/img/galeria/logo-color-2022.svg' %}"
+                             alt="Logo patrocinador"
+                             class="hero-sponsor-logo">
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="metrics-band">
+    <div class="container">
+        <div class="metrics-grid">
+            {% for kpi in kpis %}
+                <article class="metric-item reveal-up">
+                    <strong data-counter="{{ kpi.valor|unlocalize }}">0</strong><span>{{ kpi.sufijo }}</span>
+                    <p>{{ kpi.label }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="nosotros" class="section-block">
+    <div class="container">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Esencia de marca</p>
+            <h2>Quienes somos</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 reveal-up">
+                <article class="card info-card h-100">
+                    <div class="card-body text-center">
+                        <div class="icon-circle mb-3"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="card-title">Mision</h3>
+                        <p class="card-text">{{ mision }}</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-4 reveal-up">
+                <article class="card info-card h-100">
+                    <div class="card-body text-center">
+                        <div class="icon-circle mb-3"><i class="fas fa-eye"></i></div>
+                        <h3 class="card-title">Vision</h3>
+                        <p class="card-text">{{ vision }}</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-4 reveal-up">
+                <article class="card info-card h-100">
+                    <div class="card-body text-center">
+                        <div class="icon-circle mb-3"><i class="fas fa-trophy"></i></div>
+                        <h3 class="card-title">Objetivos</h3>
+                        <ul class="objectives-list">
+                            {% for objetivo in objetivos %}
+                                <li>{{ objetivo }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-block section-soft">
+    <div class="container">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Valor diferencial</p>
+            <h2>Una experiencia de compra superior</h2>
+        </div>
+        <div class="benefits-grid">
+            {% for beneficio in beneficios %}
+                <article class="benefit-card reveal-up">
+                    <div class="benefit-icon"><i class="fas {{ beneficio.icono }}"></i></div>
+                    <h3>{{ beneficio.titulo }}</h3>
+                    <p>{{ beneficio.descripcion }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="galeria" class="section-block">
+    <div class="container">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Coleccion destacada</p>
+            <h2>Nuestra seleccion actual</h2>
+        </div>
+
+        <div id="galeriaCarousel" class="carousel slide reveal-up" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators">
+                {% for imagen in imagenes_galeria %}
+                    <button type="button"
+                            data-bs-target="#galeriaCarousel"
+                            data-bs-slide-to="{{ forloop.counter0 }}"
+                            {% if forloop.first %}class="active" aria-current="true"{% endif %}
+                            aria-label="Slide {{ forloop.counter }}"></button>
+                {% endfor %}
+            </div>
+
+            <div class="carousel-inner">
+                {% for imagen in imagenes_galeria %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <img src="{{ imagen.url }}"
+                             class="d-block w-100 carousel-img"
+                             alt="{{ imagen.titulo }}"
+                             loading="lazy">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>{{ imagen.titulo }}</h3>
+                            <p>{{ imagen.descripcion }}</p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="carousel-item active">
+                        <div class="bg-secondary text-white text-center p-5" style="min-height: 420px; display: flex; align-items: center; justify-content: center;">
+                            <div>
+                                <i class="fas fa-images fa-3x mb-3"></i>
+                                <p class="fs-5">No hay imagenes disponibles en la galeria</p>
+                                <small>Agrega imagenes en el panel /admin (Galeria)</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#galeriaCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galeriaCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="impacto" class="section-block section-dark">
+    <div class="container">
+        <div class="section-heading reveal-up text-light">
+            <p class="eyebrow">Impacto circular</p>
+            <h2>Moda con resultados reales</h2>
+        </div>
+        <div class="impacto-grid">
+            <article class="impacto-card reveal-up">
+                <h3>Menos residuos textiles</h3>
+                <p>Alargar la vida util de las prendas evita desechos y reduce presion sobre recursos naturales.</p>
+            </article>
+            <article class="impacto-card reveal-up">
+                <h3>Consumo mas inteligente</h3>
+                <p>Fomentamos decisiones de compra responsables, con estilo y valor real en cada prenda.</p>
+            </article>
+            <article class="impacto-card reveal-up">
+                <h3>Comunidad local fuerte</h3>
+                <p>Impulsamos una red de clientas conscientes que apoya economia local y circular.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section-block section-soft">
+    <div class="container">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Resenas</p>
+            <h2>Lo que dicen nuestras clientas</h2>
+        </div>
+        <div class="testimonials-grid">
+            {% for testimonio in testimonios %}
+                <article class="testimonial-card reveal-up">
+                    <p>"{{ testimonio.texto }}"</p>
+                    <h3>{{ testimonio.nombre }}</h3>
+                    <small>{{ testimonio.ciudad }}</small>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2>Todo claro antes de visitarnos</h2>
+        </div>
+        <div class="accordion faq-accordion reveal-up" id="faqAccordion">
+            {% for faq in faqs %}
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="heading{{ forloop.counter }}">
+                        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapse{{ forloop.counter }}"
+                                aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                                aria-controls="collapse{{ forloop.counter }}">
+                            {{ faq.pregunta }}
+                        </button>
+                    </h3>
+                    <div id="collapse{{ forloop.counter }}"
+                         class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                         aria-labelledby="heading{{ forloop.counter }}"
+                         data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">{{ faq.respuesta }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="ubicacion" class="section-block section-soft">
+    <div class="container">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Visitanos</p>
+            <h2>Encuentranos facilmente</h2>
+        </div>
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5 reveal-up">
+                <div class="location-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Nuestra tienda</h3>
+                    <p><strong>Direccion:</strong> {{ direccion }}</p>
+                    <p><strong>Telefono:</strong> {{ telefono_mostrar }}</p>
+                    <p><strong>Horario:</strong> {{ horario }}</p>
+                    <p><strong>Email:</strong> {{ email }}</p>
+                </div>
+            </div>
+            <div class="col-lg-7 reveal-up">
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1990.3644560214325!2d-67.92644784809166!3d3.8682217267997734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e0a45bf0c7da787%3A0xd72b532318a82eaa!2zQ2FsbGUgMjAgIyA4LTYyLCBJbsOtcmlkYSwgR3VhaW7DrWEsIENvbG9tYmlh!5e0!3m2!1ses-419!2sus!4v1770237611638!5m2!1ses-419!2sus"
+                        width="100%"
+                        height="360"
+                        style="border:0; border-radius: 14px;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contacto" class="section-block">
+    <div class="container">
+        <div class="contact-shell reveal-up">
+            <div>
+                <p class="eyebrow">Hablemos</p>
+                <h2>Te ayudamos a encontrar tu proximo look</h2>
+                <p>Agenda una visita, consulta disponibilidad o recibe recomendaciones personalizadas por WhatsApp.</p>
+            </div>
+            <div class="contact-methods">
+                <a href="tel:{{ telefono }}" class="contact-method" aria-label="Llamar a Pusana">
+                    <i class="fas fa-phone"></i>
+                    <span>Llamar</span>
+                </a>
+                <a href="{{ redes_sociales.whatsapp }}" class="contact-method" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="mailto:{{ email }}" class="contact-method" aria-label="Enviar correo electronico">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pusana: moda circular con estilo, calidad y curaduria profesional en Inirida.">
+    <title>Pusana | Moda Circular</title>
+
+    <!-- Bootstrap (diseno moderno y responsive) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome - Libreria de iconos modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="{% static 'core/Css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+            <div class="container-fluid nav-shell">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <img src="{% static 'core/img/galeria/logo1.png' %}"
+                         alt="Pusana Moda Circular"
+                         class="navbar-logo-horizontal">
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                        aria-controls="navbarNav"
+                        aria-expanded="false"
+                        aria-label="Alternar navegacion">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#galeria">Coleccion</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#impacto">Impacto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicacion</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                            <a class="btn btn-nav-cta" href="#contacto">Agenda tu visita</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+                <div class="col-lg-5">
+                    <h3 class="footer-title">{{ nombre_negocio|default:"Pusana" }}</h3>
+                    <p class="footer-copy">
+                        Moda circular. Prendas con estilo, calidad y sentido para que vistas con impacto.
+                    </p>
+                    <div class="social-links">
+                        {% if redes_sociales %}
+                            <a href="{{ redes_sociales.facebook }}" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ redes_sociales.instagram }}" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ redes_sociales.whatsapp }}" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h4 class="footer-subtitle">Navegacion</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#galeria">Coleccion</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                    <h4 class="footer-subtitle">Contacto</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-location-dot"></i> {{ direccion|default:"Inirida, Guainia" }}</li>
+                        <li><i class="fas fa-phone"></i> {{ telefono_mostrar|default:"+57 311 2764418" }}</li>
+                        <li><i class="fas fa-envelope"></i> {{ email|default:"contacto@pusana.com" }}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} {{ nombre_negocio|default:"Pusana" }}. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a class="floating-whatsapp" href="{{ redes_sociales.whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
