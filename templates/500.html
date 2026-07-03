@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="section-block section-soft" style="padding-top: 120px; padding-bottom: 120px;">
+    <div class="container text-center">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Error interno</p>
+            <h1>500 - Algo salió mal</h1>
+            <p class="fs-5">Estamos trabajando en ello. Por favor intenta de nuevo más tarde.</p>
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary-hero">Volver al inicio</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

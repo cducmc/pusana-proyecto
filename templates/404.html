@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="section-block section-soft" style="padding-top: 120px; padding-bottom: 120px;">
+    <div class="container text-center">
+        <div class="section-heading reveal-up">
+            <p class="eyebrow">Página no encontrada</p>
+            <h1>404 - No se encontró esta página</h1>
+            <p class="fs-5">Lo sentimos, no pudimos encontrar la dirección que estás buscando.</p>
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary-hero">Volver al inicio</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -71,8 +71,10 @@ section {
 }
 
 .nav-shell {
-    width: 100%;
-    padding: 0.35rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    padding: 0.35rem 1rem;
 }
 
 .navbar-brand {
@@ -224,51 +226,43 @@ section {
     background: rgba(255, 255, 255, 0.14);
 }
 
-.hero-logo-stage {
+.hero-panel {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-md);
+    padding: 1.6rem;
+    backdrop-filter: blur(8px);
+}
+
+.hero-panel h2 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.hero-panel ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1rem;
+}
+
+.hero-panel li {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.7rem;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100%;
-    position: relative;
+    gap: 0.55rem;
+    align-items: flex-start;
 }
 
-.hero-logo-frame {
-    width: min(100%, 800px);
-    min-height: 430px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    gap: 0;
+.hero-panel i {
+    color: #ffd89f;
+    margin-top: 0.15rem;
 }
 
-.hero-stage-logo {
-    /* Logo protagonista sin marco, con mayor escala visual. */
-    width: min(130%, 800px);
-    max-height: 500px;
-    object-fit: contain;
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 26px 46px rgba(8, 16, 11, 0.28));
-    margin-bottom: -1.35rem;
-}
-
-.hero-sponsor-strip {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 0;
-    margin-top: -1.35rem;
-}
-
-.hero-sponsor-logo {
-    /* Sublogo centrado y pegado al principal para efecto de una sola marca. */
-    width: min(72%, 380px);
-    max-height: 92px;
-    object-fit: contain;
-    display: block;
+.hero-mini-copy {
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0;
+    font-size: 0.93rem;
 }
 
 .metrics-band {
@@ -789,21 +783,10 @@ section {
 @media (max-width: 1200px) {
     .hero-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
     }
 
-    .hero-logo-stage {
+    .hero-panel {
         max-width: 580px;
-    }
-
-    .hero-logo-frame {
-        width: min(100%, 560px);
-        min-height: 440px;
-    }
-
-    .hero-stage-logo {
-        width: min(120%, 520px);
-        max-height: 440px;
     }
 
     .benefits-grid,
@@ -865,45 +848,6 @@ section {
     .testimonials-grid,
     .contact-methods {
         grid-template-columns: 1fr;
-    }
-
-    .hero-logo-frame {
-        width: min(100%, 440px);
-        min-height: 320px;
-        padding: 0;
-        gap: 0;
-    }
-
-    .hero-stage-logo {
-        margin-bottom: -0.8rem;
-    }
-
-    .hero-sponsor-strip {
-        margin-top: -0.8rem;
-    }
-
-    .hero-sponsor-logo {
-        width: min(66%, 250px);
-        max-height: 70px;
-    }
-
-    .hero-stage-logo {
-        width: min(100%, 390px);
-        max-height: 330px;
-    }
-
-    .hero-sponsor-strip {
-        padding: 0.32rem 0.65rem;
-    }
-
-    .hero-sponsor-logo {
-        width: 118px;
-        max-height: 28px;
-    }
-
-    .hero-content h1,
-    .hero-subtitle {
-        max-width: none;
     }
 
     .carousel-item,

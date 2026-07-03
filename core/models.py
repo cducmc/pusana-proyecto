@@ -1,5 +1,21 @@
+import os
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils import timezone
+
+
+def validate_image_upload(value):
+    valid_extensions = ["jpg", "jpeg", "png", "webp"]
+    extension = os.path.splitext(value.name)[1].lstrip(".").lower()
+    if extension not in valid_extensions:
+        raise ValidationError(
+            "Formato no válido. Solo se permiten imágenes JPG, JPEG, PNG o WEBP."
+        )
+
+    max_size = 5 * 1024 * 1024
+    if value.size > max_size:
+        raise ValidationError("Tamaño máximo permitido: 5 MB.")
 
 
 class SiteSettings(models.Model):
@@ -109,7 +125,17 @@ class GalleryImage(PublishableModel):
 
 	titulo = models.CharField(max_length=120)
 	descripcion = models.CharField(max_length=220, blank=True)
-	imagen = models.ImageField(upload_to="galeria/")
+	imagen = models.ImageField(
+		upload_to="galeria/",
+		validators=[
+			FileExtensionValidator(
+				allowed_extensions=["jpg", "jpeg", "png", "webp"],
+				message="Formato no válido. Solo se permiten JPG, JPEG, PNG o WEBP.",
+			),
+			validate_image_upload,
+		],
+		help_text="Formatos permitidos: JPG, JPEG, PNG, WEBP. Tamaño máximo: 5 MB.",
+	)
 	orden = models.PositiveIntegerField(default=0)
 	activo = models.BooleanField(default=True)
 	created_at = models.DateTimeField(auto_now_add=True)
